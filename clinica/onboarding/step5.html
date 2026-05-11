@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Área da Clínica — Revisão</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/pages/clinic.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/clinic-guard.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../../assets/js/pages/clinic-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-onboarding-step5.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Revisão</h1>
+      <p class="lead">Confira as informações antes de ativar sua clínica.</p>
+
+      <div class="stepbar" aria-label="Progresso de configuração da clínica">
+        <div class="step-pill"><span class="dot">1</span> Cadastro</div>
+        <div class="step-pill"><span class="dot">2</span> Acessibilidade</div>
+        <div class="step-pill"><span class="dot">3</span> Equipe</div>
+        <div class="step-pill"><span class="dot">4</span> Agenda</div>
+        <div class="step-pill" data-active="true"><span class="dot">5</span> Revisão</div>
+        <div class="step-pill"><span class="dot">6</span> Ativar</div>
+      </div>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <h2>Resumo</h2>
+        <div class="summary" id="summary"></div>
+
+        <div class="actions" style="margin-top:12px">
+          <a class="btn btn-primary" href="step6.html">Ativar</a>
+          <a class="btn btn-light" href="step4.html">Voltar</a>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h2>Pronto para ativar</h2>
+        <div class="notice notice-ok">
+          <strong>Configuração concluída</strong>
+          <p class="muted" style="margin:6px 0 0">
+            Você poderá ajustar essas informações depois, se necessário.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

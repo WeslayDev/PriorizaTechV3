@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notificações — Ajuda</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/notifications.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Como funcionam as notificações</h1>
+      <p class="lead">Entenda os canais e como manter sua comunicação acessível.</p>
+    </section>
+
+    <section class="grid grid-2">
+      <article class="card">
+        <h2>Quando você pode receber mensagens</h2>
+        <p class="muted" style="margin-top:0">
+          As notificações ajudam a lembrar datas importantes e confirmar informações antes da consulta.
+        </p>
+
+        <div class="timeline" aria-label="Exemplos de lembretes">
+          <div class="titem"><b>Antes da consulta</b> <span class="muted">Lembrete e orientações</span></div>
+          <div class="titem"><b>No dia</b> <span class="muted">Confirmação e informações úteis</span></div>
+          <div class="titem"><b>Depois</b> <span class="muted">Avaliação e retorno</span></div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-light" href="/notificacoes/timeline.html">Ver lembretes</a>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h2>Acessibilidade</h2>
+        <div class="notice notice-ok">
+          <strong>Preferências do site</strong>
+          <p class="muted" style="margin:6px 0 0">
+            Ajuste contraste, fonte e reduzir movimento para melhorar sua navegação.
+          </p>
+        </div>
+
+        <div class="notice" style="margin-top:12px">
+          <strong>Canais alternativos</strong>
+          <p class="muted" style="margin:6px 0 0">
+            Se você usa Libras ou prefere texto/voz, escolha o canal mais adequado nas preferências.
+          </p>
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <a class="btn btn-primary" href="/notificacoes/index.html">Configurar</a>
+          <a class="btn btn-light" href="/onboarding/interface.html">Acessibilidade</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

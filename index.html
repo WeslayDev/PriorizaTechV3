@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PriorizaTech</title>
+
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <!-- NOVO: CSS do banner -->
+  <link rel="stylesheet" href="assets/css/pages/home-ad.css" />
+
+  <script defer src="assets/js/storage.js"></script>
+  <script defer src="assets/js/accessibility.js"></script>
+  <script defer src="assets/js/nav.js"></script>
+  <script defer src="assets/js/app-init.js"></script>
+
+  <script defer src="assets/js/pages/home-visibility.js"></script>
+
+  <style>
+    /* Home styles locais (pode virar um arquivo depois) */
+    .hero{
+      padding: 18px;
+      overflow: hidden;
+      position: relative;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(900px 420px at 10% 20%, rgba(29,78,216,.18), transparent 55%),
+        radial-gradient(700px 360px at 90% 10%, rgba(124,58,237,.16), transparent 60%),
+        rgba(255,255,255,.60);
+      box-shadow: var(--shadow);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+    .hero h1{
+      margin: 8px 0 8px;
+      font-size: 2.1rem;
+      letter-spacing: -.04em;
+    }
+    .hero p{ margin: 0; }
+    .hero-bullets{
+      margin-top: 12px;
+      display:grid;
+      gap: 10px;
+    }
+    .bullet{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.68);
+    }
+    .dot{
+      width: 12px; height: 12px;
+      border-radius: 999px;
+      margin-top: 6px;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+      box-shadow: 0 8px 16px rgba(29,78,216,.20);
+      flex: 0 0 auto;
+    }
+    .quick{
+      display:grid;
+      gap: 12px;
+    }
+    .quick-card{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.70);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+    .quick-card h2{ margin: 0 0 6px; font-size: 1.1rem; letter-spacing: -.02em; }
+    .quick-card p{ margin: 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+
+    <!-- BANNER (propaganda) - só para guest e user -->
+    <section class="home-ad" data-home-ad aria-label="Banner PriorizaTech">
+      <div class="home-ad__media" role="img" aria-label="PriorizaTech: acessibilidade e prioridade no agendamento de consultas">
+        <div class="home-ad__overlay" aria-hidden="true"></div>
+
+        <div class="home-ad__content">
+          <span class="home-ad__badge">PriorizaTech • saúde acessível</span>
+          <h2 class="home-ad__title">Acessibilidade e prioridade no agendamento, do jeito certo</h2>
+          <p class="home-ad__subtitle">
+            Encontre clínicas com recursos reais de acessibilidade, filtros inteligentes e opções como telemedicina — com uma experiência clara do início ao fim.
+          </p>
+
+          <div class="home-ad__pills" aria-label="Destaques do PriorizaTech">
+            <span class="home-ad__pill">Filtros PCD</span>
+            <span class="home-ad__pill">Libras</span>
+            <span class="home-ad__pill">Acessibilidade</span>
+            <span class="home-ad__pill">Telemedicina</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Saúde com acessibilidade</span>
+
+          <h1>Encontre e agende consultas com suporte a PCD</h1>
+
+          <p class="lead">
+            Uma experiência clara, com filtros de acessibilidade e prioridade quando necessário.
+          </p>
+
+          <!-- AÇÕES do paciente -->
+          <div class="actions" style="margin-top:14px" data-home-patient>
+            <a class="btn btn-primary" href="/agendamento/dashboard.html">Agendar consulta</a>
+            <a class="btn btn-light" href="/onboarding/detect.html">Configurar acessibilidade</a>
+            <a class="btn btn-ghost" href="/auth/register-step1.html" data-hide-when-logged>Criar conta</a>
+          </div>
+
+          <!-- AÇÕES da clínica -->
+          <div class="actions" style="margin-top:14px" data-home-clinic hidden>
+            <a class="btn btn-primary" href="/clinica/painel/dashboard.html">Abrir painel da clínica</a>
+            <a class="btn btn-light" href="/clinica/painel/cadastro.html">Cadastro</a>
+            <a class="btn btn-light" href="/onboarding/detect.html">Acessibilidade</a>
+          </div>
+
+          <div class="hero-bullets">
+            <div class="bullet">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <strong>Filtros reais de acessibilidade</strong>
+                <div class="muted">Rampa/elevador, banheiro adaptado, Libras, vaga PCD e mais.</div>
+              </div>
+            </div>
+            <div class="bullet">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <strong>Prioridade PCD</strong>
+                <div class="muted">Indicação de prioridade no agendamento conforme perfil.</div>
+              </div>
+            </div>
+            <div class="bullet">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <strong>Notificações e pós-consulta</strong>
+                <div class="muted">Lembretes acessíveis e acompanhamento após o atendimento.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="quick">
+          <!-- cards do paciente -->
+          <div class="quick-card" data-home-patient>
+            <h2>Área do paciente</h2>
+            <p>Veja próximas consultas, histórico e cancelamentos.</p>
+            <div class="actions">
+              <a class="btn btn-light" href="/meus-agendamentos/index.html">Meus agendamentos</a>
+            </div>
+          </div>
+
+          <div class="quick-card" data-home-patient>
+            <h2>Notificações</h2>
+            <p>Escolha canais e visualize a timeline de lembretes.</p>
+            <div class="actions">
+              <a class="btn btn-light" href="/notificacoes/index.html">Abrir</a>
+            </div>
+          </div>
+
+          <!-- card da clínica -->
+          <div class="quick-card" data-home-clinic hidden>
+            <h2>Área da clínica</h2>
+            <p>Gerencie profissionais, especialidades e atendimentos.</p>
+            <div class="actions">
+              <a class="btn btn-light" href="/clinica/painel/dashboard.html">Abrir</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="grid grid-3" style="margin-top:14px">
+      <article class="card">
+        <h2 style="margin:0 0 6px; letter-spacing:-.02em;">Acessibilidade desde o primeiro acesso</h2>
+        <p class="muted" style="margin:0">
+          Ajuste contraste, fonte e reduzir movimento. Navegação com foco visível e teclado.
+        </p>
+        <div class="actions">
+          <a class="btn btn-light" href="/onboarding/interface.html">Preferências</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 style="margin:0 0 6px; letter-spacing:-.02em;">Busca objetiva</h2>
+        <p class="muted" style="margin:0">
+          Encontre por especialidade, médico, localidade ou telemedicina.
+        </p>
+        <div class="actions">
+          <a class="btn btn-light" href="/agendamento/busca.html">Abrir busca</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 style="margin:0 0 6px; letter-spacing:-.02em;">Acompanhamento</h2>
+        <p class="muted" style="margin:0">
+          Notificações e passos pós-consulta para uma experiência completa.
+        </p>
+        <div class="actions">
+          <a class="btn btn-light" href="/notificacoes/timeline.html">Ver timeline</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

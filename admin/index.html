@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/guard-admin.js"></script>
+  <script defer src="../assets/js/pages/scheduling-data.js"></script>
+
+  <!-- Chart.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <script defer src="../assets/js/pages/admin-dashboard.js"></script>
+
+  <style>
+    .kpis{ display:grid; gap:14px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+    @media (max-width: 980px){ .kpis{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .kpi{ padding:14px; border-radius: var(--radius); border:1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-soft); }
+    .kpi .label{ color: var(--muted); font-weight: 900; font-size:.92rem; }
+    .kpi .value{ font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; margin-top:4px; }
+
+    .filters{
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+    .filters-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 980px){
+      .filters-grid{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px){
+      .filters-grid{ grid-template-columns: 1fr; }
+    }
+    .filters .field{ margin:0; }
+    .filters label{ font-size:.9rem; }
+
+    .charts{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; }
+    @media (max-width: 980px){ .charts{ grid-template-columns: 1fr; } }
+    .chartBox{ padding: 14px; border-radius: var(--radius); border:1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+    .chartBox h3{ margin:0 0 10px; }
+
+    .tag{ display:inline-flex; padding:4px 8px; border-radius:999px; border:1px solid var(--border); background: rgba(255,255,255,.65); font-weight:900; font-size:.82rem; }
+    html[data-contrast="high"] .tag{ background: rgba(248,250,252,.10); }
+
+    details.compact{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.55);
+      padding: 10px 12px;
+    }
+    html[data-contrast="high"] details.compact{ background: rgba(15,23,42,.55); }
+    details.compact summary{
+      cursor: pointer;
+      font-weight: 900;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      list-style: none;
+    }
+    details.compact summary::-webkit-details-marker{ display:none; }
+    .compact-meta{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .compact-body{ margin-top:10px; color: var(--muted); }
+    html[data-contrast="high"] .compact-body{ color: rgba(248,250,252,.86); }
+    .stack{ display:grid; gap:10px; }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Admin</span>
+      <h1>Painel administrativo</h1>
+      <p class="lead">Visão geral do sistema (mock no front com dados fictícios).</p>
+      <div class="actions">
+        <button class="btn btn-light" id="seedBtn" type="button">Gerar/Resetar dados fictícios</button>
+        <button class="btn btn-ghost" id="clearFiltersBtn" type="button">Limpar filtros</button>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpis" aria-label="Indicadores gerais">
+      <div class="kpi"><div class="label">Clínicas</div><div class="value" id="kpiClinics">—</div></div>
+      <div class="kpi"><div class="label">Médicos (total)</div><div class="value" id="kpiDoctors">—</div></div>
+      <div class="kpi"><div class="label">Pacientes (total)</div><div class="value" id="kpiPatients">—</div></div>
+      <div class="kpi"><div class="label">Consultas (filtradas)</div><div class="value" id="kpiAppointments">—</div></div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters" style="margin-top:14px" aria-label="Filtros da dashboard">
+      <strong>Filtros</strong>
+      <div class="filters-grid">
+        <div class="field">
+          <label for="fClinic">Clínica</label>
+          <select class="select" id="fClinic"></select>
+        </div>
+
+        <div class="field">
+          <label for="fType">Tipo de consulta</label>
+          <select class="select" id="fType">
+            <option value="">Todas</option>
+            <option value="presencial">Presencial</option>
+            <option value="telemedicina">Telemedicina</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fSpecialty">Especialidade</label>
+          <select class="select" id="fSpecialty"></select>
+        </div>
+
+        <div class="field">
+          <label for="fPcd">PCD</label>
+          <select class="select" id="fPcd">
+            <option value="">Todos</option>
+            <option value="pcd">PCD</option>
+            <option value="nao_pcd">Não PCD</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fDisability">Tipo de deficiência</label>
+          <select class="select" id="fDisability"></select>
+        </div>
+
+        <div class="field">
+          <label for="fAge">Faixa etária</label>
+          <select class="select" id="fAge">
+            <option value="">Todas</option>
+            <option value="0-17">0–17</option>
+            <option value="18-29">18–29</option>
+            <option value="30-44">30–44</option>
+            <option value="45-59">45–59</option>
+            <option value="60+">60+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fDays">Período</label>
+          <select class="select" id="fDays">
+            <option value="9999">Tudo</option>
+            <option value="7">Últimos 7 dias</option>
+            <option value="30" selected>Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fQuery">Buscar paciente (nome/email)</label>
+          <input class="input" id="fQuery" placeholder="Ex.: Maria, user10@mail.com" />
+        </div>
+      </div>
+      <p class="muted" style="margin:10px 0 0">Os gráficos e listas abaixo reagem aos filtros.</p>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts" style="margin-top:14px">
+      <section class="chartBox">
+        <h3>Consultas — tipo (filtrado)</h3>
+        <canvas id="chartApptType" height="150"></canvas>
+      </section>
+
+      <section class="chartBox">
+        <h3>Consultas — especialidades (Top 6, filtrado)</h3>
+        <canvas id="chartSpecialties" height="150"></canvas>
+      </section>
+
+      <section class="chartBox">
+        <h3>Pacientes — PCD vs não PCD (filtrado)</h3>
+        <canvas id="chartPcd" height="150"></canvas>
+      </section>
+
+      <section class="chartBox">
+        <h3>Pacientes — faixa etária (filtrado)</h3>
+        <canvas id="chartAges" height="150"></canvas>
+      </section>
+    </section>
+
+    <section class="grid grid-2" style="margin-top:14px">
+      <section class="card">
+        <h2 style="margin:0 0 10px">Clínicas (compacto + expandir)</h2>
+        <div id="clinicsStack" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px">Pacientes (compacto + expandir)</h2>
+        <div id="patientsStack" class="stack"></div>
+      </section>
+    </section>
+
+    <section class="notice" style="margin-top:14px">
+      <strong>Importante</strong>
+      <p class="muted" style="margin:6px 0 0">
+        Mock no front para visualização e gráficos.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

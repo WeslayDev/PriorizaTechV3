@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Notificações</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/admin.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../assets/js/pages/admin-guard.js"></script>
+  <script defer src="../assets/js/pages/admin-data.js"></script>
+  <script defer src="../assets/js/pages/admin-notifications.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Administração</span>
+      <h1>Notificações</h1>
+      <p class="lead">Defina mensagens padrão por canal e ative/desative o envio.</p>
+    </section>
+
+    <section class="card">
+      <form class="form" id="form">
+        <div class="grid grid-2">
+          <div class="card" style="box-shadow:none">
+            <h2 style="margin:0 0 8px">Email</h2>
+            <label><input type="checkbox" name="emailEnabled" /> Ativo</label>
+            <div class="field" style="margin-top:10px">
+              <label>Assunto</label>
+              <input class="input" name="emailSubject" />
+            </div>
+            <div class="field">
+              <label>Mensagem</label>
+              <textarea class="textarea" name="emailBody"></textarea>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none">
+            <h2 style="margin:0 0 8px">SMS</h2>
+            <label><input type="checkbox" name="smsEnabled" /> Ativo</label>
+            <div class="field" style="margin-top:10px">
+              <label>Mensagem</label>
+              <textarea class="textarea" name="smsBody"></textarea>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none">
+            <h2 style="margin:0 0 8px">WhatsApp</h2>
+            <label><input type="checkbox" name="waEnabled" /> Ativo</label>
+            <div class="field" style="margin-top:10px">
+              <label>Mensagem</label>
+              <textarea class="textarea" name="waBody"></textarea>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none">
+            <h2 style="margin:0 0 8px">Push</h2>
+            <label><input type="checkbox" name="pushEnabled" /> Ativo</label>
+            <div class="field" style="margin-top:10px">
+              <label>Mensagem</label>
+              <textarea class="textarea" name="pushBody"></textarea>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none">
+            <h2 style="margin:0 0 8px">Libras</h2>
+            <label><input type="checkbox" name="librasEnabled" /> Ativo</label>
+            <div class="field" style="margin-top:10px">
+              <label>Conteúdo</label>
+              <textarea class="textarea" name="librasBody"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Salvar</button>
+          <a class="btn btn-light" href="/admin/index.html">Voltar</a>
+        </div>
+      </form>
+
+      <div class="notice" style="margin-top:12px">
+        <strong>Variáveis</strong>
+        <p class="muted" style="margin:6px 0 0">
+          {NOME}, {DATA}, {HORA}, {CLINICA}
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

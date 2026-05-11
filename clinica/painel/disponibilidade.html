@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clínica — Disponibilidade</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/pages/clinic.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../../assets/js/pages/scheduling-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-availability.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Área da clínica</span>
+      <h1>Disponibilidade</h1>
+      <p class="lead">Defina dias e horários de atendimento (modelo simples).</p>
+    </section>
+
+    <section class="card">
+      <form class="form" id="availForm">
+        <div class="grid grid-2">
+          <div class="card" style="box-shadow:none">
+            <h2 style="margin:0 0 10px">Dias</h2>
+            <label><input type="checkbox" name="mon" /> Segunda</label><br/>
+            <label><input type="checkbox" name="tue" /> Terça</label><br/>
+            <label><input type="checkbox" name="wed" /> Quarta</label><br/>
+            <label><input type="checkbox" name="thu" /> Quinta</label><br/>
+            <label><input type="checkbox" name="fri" /> Sexta</label><br/>
+            <label><input type="checkbox" name="sat" /> Sábado</label><br/>
+            <label><input type="checkbox" name="sun" /> Domingo</label>
+          </div>
+
+          <div class="card" style="box-shadow:none">
+            <h2 style="margin:0 0 10px">Horário</h2>
+
+            <div class="field">
+              <label>Início</label>
+              <input class="input" type="time" name="start" />
+            </div>
+            <div class="field">
+              <label>Fim</label>
+              <input class="input" type="time" name="end" />
+            </div>
+            <div class="field">
+              <label>Duração do slot (min)</label>
+              <input class="input" type="number" name="slotMinutes" min="10" max="180" />
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Salvar</button>
+          <a class="btn btn-light" href="/clinica/painel/index.html">Voltar</a>
+        </div>
+      </form>
+
+      <div class="notice" style="margin-top:12px">
+        <strong>Dica</strong>
+        <p class="muted" style="margin:6px 0 0">
+          No MVP, a disponibilidade é usada como referência. O próximo passo é usar essa agenda para gerar horários reais no agendamento.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

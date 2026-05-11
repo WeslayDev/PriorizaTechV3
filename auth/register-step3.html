@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Criar conta — Preferências</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/auth.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/auth-ui.js"></script>
+  <script defer src="../assets/js/pages/auth-register-step3.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Preferências de atendimento</h1>
+      <p class="lead">Selecione itens que facilitam o seu atendimento.</p>
+
+      <div class="stepbar">
+        <div class="step-pill"><span class="dot">1</span> Dados</div>
+        <div class="step-pill"><span class="dot">2</span> Perfil</div>
+        <div class="step-pill" data-active="true"><span class="dot">3</span> Preferências</div>
+        <div class="step-pill"><span class="dot">4</span> Endereço</div>
+        <div class="step-pill"><span class="dot">5</span> Segurança</div>
+        <div class="step-pill"><span class="dot">6</span> Verificação</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <form class="form" id="step3Form">
+        <div class="field">
+          <label>Selecione o que você precisa (opcional)</label>
+          <div class="chips" id="needsChips" aria-label="Necessidades especiais">
+            <label class="chip"><input type="checkbox" value="rota_acessivel" /> Rota acessível</label>
+            <label class="chip"><input type="checkbox" value="interprete_libras" /> Intérprete Libras</label>
+            <label class="chip"><input type="checkbox" value="atendimento_prioritario" /> Atendimento prioritário</label>
+            <label class="chip"><input type="checkbox" value="banheiro_adaptado" /> Banheiro adaptado</label>
+            <label class="chip"><input type="checkbox" value="vaga_pcd" /> Vaga PCD</label>
+            <label class="chip"><input type="checkbox" value="acompanha_cuidador" /> Cuidador/acompanhante</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Observações (opcional)</label>
+          <textarea class="textarea" id="notes" name="notes" placeholder="Ex.: prefiro comunicação por texto..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Continuar</button>
+          <a class="btn btn-light" href="register-step2.html">Voltar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* =========================================================
+   Alto Contraste — overrides finais
+   Objetivo: legibilidade máxima, sem transparências “lavadas”
+   ========================================================= */
+
+html[data-contrast="high"]{
+  color-scheme: dark;
+
+  /* reforço (mantém suas vars, mas define referências fortes) */
+  --hc-bg: #070d18;
+  --hc-surface: #0f172a;
+  --hc-surface-2: #111c35;
+  --hc-border: rgba(248,250,252,.45);
+  --hc-text: #f8fafc;
+  --hc-muted: rgba(248,250,252,.85);
+
+  --hc-link: #38bdf8;
+  --hc-focus: #fde047;
+}
+
+/* Remove “mancha” do fundo (gradientes do body) */
+html[data-contrast="high"] body{
+  background: var(--hc-bg) !important;
+  color: var(--hc-text) !important;
+}
+
+/* Qualquer superfície translúcida vira sólida e legível */
+html[data-contrast="high"] .card,
+html[data-contrast="high"] .quick-card,
+html[data-contrast="high"] .bullet,
+html[data-contrast="high"] .notice,
+html[data-contrast="high"] .callout{
+  background: var(--hc-surface) !important;
+  border-color: var(--hc-border) !important;
+  color: var(--hc-text) !important;
+  box-shadow: none !important;
+}
+
+/* Textos auxiliares */
+html[data-contrast="high"] .muted,
+html[data-contrast="high"] .lead,
+html[data-contrast="high"] .hint,
+html[data-contrast="high"] .brand-title span{
+  color: var(--hc-muted) !important;
+}
+
+/* Header/Footer já tem override, mas garantimos contraste */
+html[data-contrast="high"] .site-header{
+  background: rgba(15,23,42,.92) !important;
+  border-bottom-color: var(--hc-border) !important;
+}
+html[data-contrast="high"] .site-footer{
+  background: rgba(15,23,42,.92) !important;
+  border-top-color: var(--hc-border) !important;
+}
+
+/* Navegação */
+html[data-contrast="high"] .nav a{
+  color: var(--hc-text) !important;
+  border-color: transparent !important;
+}
+html[data-contrast="high"] .nav a:hover{
+  background: rgba(248,250,252,.10) !important;
+  border-color: var(--hc-border) !important;
+}
+html[data-contrast="high"] .nav a[aria-current="page"]{
+  background: rgba(56,189,248,.18) !important;
+  border-color: rgba(56,189,248,.45) !important;
+  color: var(--hc-text) !important;
+}
+
+/* Links: devem parecer links */
+html[data-contrast="high"] a{
+  color: var(--hc-link) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+html[data-contrast="high"] a:hover{
+  filter: brightness(1.08);
+}
+
+/* Badge/pills/chips (no print eles ficam “lavados”) */
+html[data-contrast="high"] .badge{
+  background: rgba(248,250,252,.10) !important;
+  border-color: var(--hc-border) !important;
+  color: var(--hc-text) !important;
+}
+html[data-contrast="high"] .home-ad__pill,
+html[data-contrast="high"] .pill,
+html[data-contrast="high"] .chip{
+  background: rgba(248,250,252,.10) !important;
+  border-color: var(--hc-border) !important;
+  color: var(--hc-text) !important;
+}
+html[data-contrast="high"] .chip[data-checked="true"]{
+  background: rgba(56,189,248,.18) !important;
+  border-color: rgba(56,189,248,.55) !important;
+}
+
+/* Botões */
+html[data-contrast="high"] .btn{
+  background: rgba(248,250,252,.10) !important;
+  border-color: var(--hc-border) !important;
+  color: var(--hc-text) !important;
+  box-shadow: none !important;
+}
+html[data-contrast="high"] .btn:hover{
+  background: rgba(248,250,252,.16) !important;
+  border-color: rgba(248,250,252,.70) !important;
+  transform: none !important;
+}
+
+/* Botão primário: sólido e muito legível */
+html[data-contrast="high"] .btn-primary{
+  background: #38bdf8 !important;
+  border-color: #38bdf8 !important;
+  color: #07111f !important;
+}
+
+/* Inputs */
+html[data-contrast="high"] .input,
+html[data-contrast="high"] .select,
+html[data-contrast="high"] .textarea{
+  background: rgba(248,250,252,.06) !important;
+  border-color: var(--hc-border) !important;
+  color: var(--hc-text) !important;
+}
+html[data-contrast="high"] .input::placeholder,
+html[data-contrast="high"] .textarea::placeholder{
+  color: rgba(248,250,252,.72) !important;
+}
+
+/* “Olá, user” */
+html[data-contrast="high"] .nav__hello{
+  background: rgba(248,250,252,.10) !important;
+  border-color: var(--hc-border) !important;
+  color: var(--hc-text) !important;
+}
+
+/* Foco extremamente evidente */
+html[data-contrast="high"] :focus-visible{
+  outline: 4px solid var(--hc-focus) !important;
+  outline-offset: 4px !important;
+}
+
+/* Banner SVG/hero: garante texto legível mesmo com imagem */
+html[data-contrast="high"] .home-ad__overlay{
+  opacity: 0.92 !important;
+}
+
+/* =========================================================
+   FIX: Home hero no alto contraste (remove cinza/lavado)
+   ========================================================= */
+
+html[data-contrast="high"] .hero{
+  background: rgba(15,23,42,.92) !important;   /* surface escuro */
+  border-color: rgba(248,250,252,.35) !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .hero .lead{
+  color: rgba(248,250,252,.86) !important;
+}
+
+/* Os blocos internos do hero (bullet/quick-card) */
+html[data-contrast="high"] .hero .bullet,
+html[data-contrast="high"] .hero .quick-card{
+  background: rgba(248,250,252,.08) !important;
+  border-color: rgba(248,250,252,.35) !important;
+  box-shadow: none !important;
+  color: #f8fafc !important;
+}
+
+html[data-contrast="high"] .hero .quick-card p,
+html[data-contrast="high"] .hero .bullet .muted{
+  color: rgba(248,250,252,.86) !important;
+}
+
+/* Ajuste do badge dentro do hero */
+html[data-contrast="high"] .hero .badge{
+  background: rgba(248,250,252,.10) !important;
+  border-color: rgba(248,250,252,.35) !important;
+  color: #f8fafc !important;
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seu perfil</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/onboarding.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/onboarding-profile.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="card">
+      <div class="page-head" style="margin-bottom:0">
+        <h1>Seu perfil</h1>
+        <p class="lead">Isso ajuda a sugerir recursos e melhorar o atendimento.</p>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="split">
+        <section class="card" style="box-shadow:none">
+          <form class="form" id="profileForm">
+            <div class="field">
+              <label>Selecione uma opção</label>
+              <div class="chips" id="profileChips" role="radiogroup" aria-label="Perfis">
+                <label class="chip"><input type="radio" name="disability" value="visual" /> Visual</label>
+                <label class="chip"><input type="radio" name="disability" value="auditiva" /> Auditiva</label>
+                <label class="chip"><input type="radio" name="disability" value="motora" /> Motora</label>
+                <label class="chip"><input type="radio" name="disability" value="cognitiva" /> Cognitiva</label>
+                <label class="chip"><input type="radio" name="disability" value="multipla" /> Múltipla</label>
+              </div>
+              <div class="hint">Opcional. Você pode alterar depois.</div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Observações (opcional)</label>
+              <textarea class="textarea" id="notes" name="notes" placeholder="Ex.: prefiro comunicação por texto, linguagem simples..."></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Salvar</button>
+              <a class="btn btn-light" href="interface.html">Continuar</a>
+            </div>
+          </form>
+        </section>
+
+        <aside class="notice" aria-live="polite">
+          <h3 style="margin:0 0 6px">Sugestões</h3>
+          <p class="muted" id="recoText" style="margin:0 0 10px">Selecione um perfil para ver recomendações.</p>
+          <div class="chips" id="recoChips" aria-label="Sugestões do sistema"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

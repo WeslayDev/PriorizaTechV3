@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Área da Clínica — Cadastro</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/pages/clinic.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/clinic-guard.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../../assets/js/pages/clinic-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-onboarding-step1.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Cadastro da clínica</h1>
+      <p class="lead">Informe os dados básicos para configurar o atendimento.</p>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <h2>Dados da clínica</h2>
+        <form class="form" id="f1">
+          <div class="field">
+            <label for="name">Nome</label>
+            <input class="input" id="name" name="name" required />
+          </div>
+
+          <div class="field">
+            <label for="cnpj">CNPJ</label>
+            <input class="input" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00" required />
+          </div>
+
+          <div class="field">
+            <label for="addr">Endereço</label>
+            <input class="input" id="addr" name="addr" placeholder="Rua, número, bairro, cidade" required />
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Continuar</button>
+            <a class="btn btn-light" href="/index.html">Voltar</a>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card">
+        <h2>Próximos passos</h2>
+        <div class="notice">
+          <strong>Acessibilidade e equipe</strong>
+          <p class="muted" style="margin:6px 0 0">
+            Em seguida você poderá marcar recursos de acessibilidade, cadastrar equipe e configurar a agenda.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

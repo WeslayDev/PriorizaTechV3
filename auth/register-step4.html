@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Criar conta — Endereço</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/auth.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/auth-register-step4.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Endereço</h1>
+      <p class="lead">Use seu endereço para melhorar sugestões de clínicas próximas.</p>
+
+      <div class="stepbar">
+        <div class="step-pill"><span class="dot">1</span> Dados</div>
+        <div class="step-pill"><span class="dot">2</span> Perfil</div>
+        <div class="step-pill"><span class="dot">3</span> Preferências</div>
+        <div class="step-pill" data-active="true"><span class="dot">4</span> Endereço</div>
+        <div class="step-pill"><span class="dot">5</span> Segurança</div>
+        <div class="step-pill"><span class="dot">6</span> Verificação</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <form class="form" id="step4Form">
+        <div class="two-col">
+          <div class="field">
+            <label for="cep">CEP</label>
+            <input class="input" id="cep" name="cep" placeholder="00000-000" required />
+          </div>
+          <div class="field">
+            <label for="city">Cidade</label>
+            <input class="input" id="city" name="city" required />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="district">Bairro</label>
+            <input class="input" id="district" name="district" required />
+          </div>
+          <div class="field">
+            <label for="street">Rua e número</label>
+            <input class="input" id="street" name="street" placeholder="Av. Exemplo, 123" required />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Continuar</button>
+          <a class="btn btn-light" href="register-step3.html">Voltar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

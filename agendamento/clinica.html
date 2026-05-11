@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clínica</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/scheduling.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/auth-guard.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
+
+  <script defer src="../assets/js/pages/scheduling-data.js"></script>
+  <script defer src="../assets/js/pages/scheduling-clinic.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1 id="title">Clínica</h1>
+      <p class="lead" id="subtitle">Detalhes e acessibilidade.</p>
+    </section>
+
+    <section class="grid grid-2">
+      <article class="card">
+        <h2>Informações</h2>
+        <div class="summary" id="info"></div>
+
+        <hr class="sep" />
+
+        <div class="actions">
+          <a class="btn btn-primary" id="scheduleBtn" href="#">Agendar</a>
+          <a class="btn btn-light" href="/agendamento/resultados.html">Voltar</a>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h2>Acessibilidade</h2>
+        <div class="pills" id="acc"></div>
+
+        <hr class="sep" />
+
+        <h2>Profissionais</h2>
+        <div class="pills" id="docs"></div>
+
+        <hr class="sep" />
+
+        <h2>Especialidades</h2>
+        <div class="pills" id="specs"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

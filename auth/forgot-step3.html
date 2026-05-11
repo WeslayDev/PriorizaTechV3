@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nova senha</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/auth.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/auth-forgot-step3.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Nova senha</h1>
+      <p class="lead">Crie uma nova senha para sua conta.</p>
+    </section>
+
+    <section class="card">
+      <form class="form" id="f3">
+        <div class="two-col">
+          <div class="field">
+            <label for="p1">Nova senha</label>
+            <input class="input" id="p1" name="p1" type="password" minlength="6" required />
+          </div>
+          <div class="field">
+            <label for="p2">Confirmar</label>
+            <input class="input" id="p2" name="p2" type="password" minlength="6" required />
+          </div>
+        </div>
+
+        <div class="notice notice-warn" id="warnBox" hidden>
+          <strong>Atenção:</strong> <span class="muted" id="warnText"></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Salvar senha</button>
+          <a class="btn btn-light" href="login.html">Voltar ao login</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

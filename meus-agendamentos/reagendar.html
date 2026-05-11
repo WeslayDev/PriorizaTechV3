@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reagendar consulta</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/appointments.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
+
+  <script defer src="../assets/js/pages/scheduling-data.js"></script>
+  <script defer src="../assets/js/pages/appointments-reschedule.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Fluxo 04</span>
+      <h1>Reagendar</h1>
+      <p class="lead">Escolha uma nova data e horário (simulação front-end).</p>
+    </section>
+
+    <section class="grid grid-2">
+      <article class="card">
+        <h2>Novo horário</h2>
+
+        <form class="form" id="rForm">
+          <div class="field">
+            <label for="date">Data</label>
+            <input class="input" id="date" name="date" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="time">Hora</label>
+            <input class="input" id="time" name="time" type="time" required />
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Confirmar reagendamento</button>
+            <a class="btn btn-light" id="backLink" href="#">Voltar</a>
+          </div>
+        </form>
+
+        <div class="hint">No backend: <code>PATCH /api/appointments/:id</code></div>
+      </article>
+
+      <aside class="card">
+        <h2>Resumo</h2>
+        <div class="summary" id="summary"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small class="muted">Fluxo 04 — Reagendar</small>
+      <small class="muted">PCD Saúde</small>
+    </div>
+  </footer>
+</body>
+</html>

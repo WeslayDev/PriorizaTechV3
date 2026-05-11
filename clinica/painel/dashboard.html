@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clínica — Dashboard</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+
+  <!-- IMPORTANTE: guard de clínica -->
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../../assets/js/pages/scheduling-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Área da clínica</span>
+      <h1 id="clinicName">Dashboard</h1>
+      <p class="lead">Veja consultas marcadas e pacientes (mock).</p>
+    </section>
+
+    <section class="grid grid-3">
+      <article class="card">
+        <h2 style="margin:0 0 8px">Consultas (próximas)</h2>
+        <div class="muted" id="kpiUpcoming">—</div>
+      </article>
+      <article class="card">
+        <h2 style="margin:0 0 8px">Hoje</h2>
+        <div class="muted" id="kpiToday">—</div>
+      </article>
+      <article class="card">
+        <h2 style="margin:0 0 8px">Pacientes (únicos)</h2>
+        <div class="muted" id="kpiPatients">—</div>
+      </article>
+    </section>
+
+    <section class="grid grid-2" style="margin-top:14px">
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:center">
+          <h2 style="margin:0">Consultas marcadas</h2>
+          <div class="actions" style="margin:0">
+            <a class="btn btn-light" href="/clinica/painel/cadastro.html">Cadastro</a>
+            <a class="btn btn-light" href="/clinica/painel/disponibilidade.html">Disponibilidade</a>
+          </div>
+        </div>
+        <div class="list" id="apptsList" style="margin-top:12px"></div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px">Pacientes (mock)</h2>
+        <div class="list" id="patientsList"></div>
+        <div class="notice" style="margin-top:12px">
+          <strong>Observação</strong>
+          <p class="muted" style="margin:6px 0 0">
+            No front-only, pacientes são derivados dos agendamentos. No backend, será uma tabela/endpoint real.
+          </p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

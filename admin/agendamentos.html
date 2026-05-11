@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Agendamentos</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/admin.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../assets/js/pages/admin-guard.js"></script>
+  <script defer src="../assets/js/pages/scheduling-data.js"></script>
+  <script defer src="../assets/js/pages/admin-appointments.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Administração</span>
+      <h1>Agendamentos</h1>
+      <p class="lead">Acompanhe agendamentos e execute cancelamentos quando necessário.</p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="actions" style="margin:0">
+          <a class="btn btn-light" href="/admin/index.html">Voltar</a>
+        </div>
+        <div style="min-width:240px">
+          <input class="input" id="q" placeholder="Buscar por clínica/médico..." aria-label="Buscar agendamento" />
+        </div>
+      </div>
+
+      <hr class="sep" />
+
+      <div style="overflow:auto">
+        <table class="table" aria-label="Tabela de agendamentos">
+          <thead>
+            <tr>
+              <th>Clínica</th>
+              <th>Data/Hora</th>
+              <th>Especialidade</th>
+              <th>Prioridade</th>
+              <th>Status</th>
+              <th style="width: 260px;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

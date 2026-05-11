@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Regras</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/admin.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../assets/js/pages/admin-guard.js"></script>
+  <script defer src="../assets/js/pages/admin-data.js"></script>
+  <script defer src="../assets/js/pages/admin-rules.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Administração</span>
+      <h1>Regras do sistema</h1>
+      <p class="lead">Configure como o sistema sugere e aplica prioridade quando aplicável.</p>
+    </section>
+
+    <section class="card">
+      <form class="form" id="form">
+        <div class="field">
+          <label>
+            <input type="checkbox" name="enabled" />
+            Habilitar prioridade no sistema
+          </label>
+        </div>
+
+        <div class="field">
+          <label>
+            <input type="checkbox" name="requireProfile" />
+            Exigir perfil configurado para sugerir prioridade
+          </label>
+        </div>
+
+        <div class="field">
+          <label>
+            <input type="checkbox" name="allowOverride" />
+            Permitir ajustes pela clínica no painel (quando disponível)
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Salvar</button>
+          <a class="btn btn-light" href="/admin/index.html">Voltar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

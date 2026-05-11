@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Área da Clínica — Acessibilidade</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/pages/clinic.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/clinic-guard.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../../assets/js/pages/auth-ui.js"></script>
+  <script defer src="../../assets/js/pages/clinic-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-onboarding-step2.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Recursos de acessibilidade</h1>
+      <p class="lead">Marque o que sua clínica oferece para melhorar a experiência do paciente.</p>
+
+      <div class="stepbar" aria-label="Progresso de configuração da clínica">
+        <div class="step-pill"><span class="dot">1</span> Cadastro</div>
+        <div class="step-pill" data-active="true"><span class="dot">2</span> Acessibilidade</div>
+        <div class="step-pill"><span class="dot">3</span> Equipe</div>
+        <div class="step-pill"><span class="dot">4</span> Agenda</div>
+        <div class="step-pill"><span class="dot">5</span> Revisão</div>
+        <div class="step-pill"><span class="dot">6</span> Ativar</div>
+      </div>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <form class="form" id="f2">
+          <div class="field">
+            <label>Selecione os recursos disponíveis</label>
+            <div class="chips" id="accChips">
+              <label class="chip"><input type="checkbox" value="Rampa/Elevador"> Rampa/Elevador</label>
+              <label class="chip"><input type="checkbox" value="Banheiro Adaptado"> Banheiro Adaptado</label>
+              <label class="chip"><input type="checkbox" value="Vaga PCD"> Vaga PCD</label>
+              <label class="chip"><input type="checkbox" value="Intérprete Libras"> Intérprete Libras</label>
+              <label class="chip"><input type="checkbox" value="Equipamentos Adapt."> Equipamentos Adapt.</label>
+              <label class="chip"><input type="checkbox" value="Atend. Prioritário"> Atendimento prioritário</label>
+            </div>
+            <div class="hint">Essas informações podem aparecer na busca do paciente.</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Continuar</button>
+            <a class="btn btn-light" href="step1.html">Voltar</a>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card">
+        <h2>Boas práticas</h2>
+        <div class="notice">
+          <strong>Atualize quando necessário</strong>
+          <p class="muted" style="margin:6px 0 0">
+            Mantenha os recursos sempre corretos para evitar frustração do paciente.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

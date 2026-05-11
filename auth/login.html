@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Entrar</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/auth.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/api.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/auth-session.js"></script>
+  <script defer src="../assets/js/pages/auth-login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Entrar</h1>
+      <p class="lead">Acesse sua conta para buscar e agendar consultas.</p>
+    </section>
+
+    <section class="auth-wrap">
+      <article class="card">
+        <h2>Login</h2>
+        <form class="form" id="loginForm">
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="password">Senha</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+            <div class="hint">
+              <a class="muted" href="forgot-step1.html">Esqueci minha senha</a>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Entrar</button>
+            <a class="btn btn-light" href="register-step1.html">Criar conta</a>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card">
+        <h2>Acesso simplificado</h2>
+        <p class="muted">Você pode habilitar métodos alternativos na criação da conta.</p>
+
+        <div class="kpi" style="margin-top:10px">
+          <div class="kpi-item">
+            <strong>Biometria</strong>
+            <span>Digital / Touch ID</span>
+          </div>
+          <div class="kpi-item">
+            <strong>Reconhecimento facial</strong>
+            <span>Face ID</span>
+          </div>
+          <div class="kpi-item">
+            <strong>Comando de voz</strong>
+            <span>Acesso assistido</span>
+          </div>
+          <div class="kpi-item">
+            <strong>QR Code</strong>
+            <span>Cuidador / acompanhante</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

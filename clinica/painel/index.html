@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clínica — Painel</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/pages/clinic.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../../assets/js/pages/scheduling-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Área da clínica</span>
+      <h1>Painel</h1>
+      <p class="lead">Gerencie cadastro, profissionais e disponibilidade.</p>
+    </section>
+
+    <section class="grid grid-2">
+      <article class="card">
+        <h2 style="margin:0 0 6px">Cadastro</h2>
+        <p class="muted" style="margin:0 0 10px">Especialidades, médicos, telemedicina e acessibilidade.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/clinica/painel/cadastro.html">Abrir cadastro</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 style="margin:0 0 6px">Disponibilidade</h2>
+        <p class="muted" style="margin:0 0 10px">Configure dias e horários de atendimento.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/clinica/painel/disponibilidade.html">Configurar</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2 style="margin:0 0 8px">Resumo do catálogo público</h2>
+      <div id="publicSummary" class="muted"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

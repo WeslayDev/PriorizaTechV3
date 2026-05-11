@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lembretes</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/notifications.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
+
+  <script defer src="../assets/js/pages/notifications-timeline.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Lembretes</h1>
+      <p class="lead">Confira quando os lembretes podem ser enviados.</p>
+    </section>
+
+    <section class="card">
+      <div class="actions">
+        <a class="btn btn-light" href="/notificacoes/index.html">Preferências</a>
+        <a class="btn btn-light" href="/meus-agendamentos/index.html">Meus agendamentos</a>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="timeline" id="timeline" aria-label="Timeline de lembretes"></div>
+
+      <div class="notice" style="margin-top:12px">
+        <strong>Importante</strong>
+        <p class="muted" style="margin:6px 0 0">
+          O envio pode variar conforme disponibilidade e regras do sistema.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

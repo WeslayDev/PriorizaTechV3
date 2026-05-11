@@ -1,0 +1,149 @@
+:root{
+  /* Base */
+  --bg: #f5f8ff;
+  --surface: rgba(255,255,255,.92);
+  --surface-solid: #ffffff;
+  --text: #0b1220;
+  --muted: #52617a;
+  --border: rgba(15, 23, 42, .10);
+
+  /* Brand */
+  --primary: #1d4ed8;
+  --primary-600: #1e40af;
+  --primary-700: #1e3a8a;
+  --primary-soft: rgba(29, 78, 216, .10);
+
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, .10);
+
+  --success: #16a34a;
+  --warning: #ea580c;
+  --danger: #dc2626;
+
+  /* UI */
+  --radius: 18px;
+  --radius-sm: 14px;
+  --shadow: 0 18px 40px rgba(2, 8, 23, .10);
+  --shadow-soft: 0 12px 26px rgba(2, 8, 23, .08);
+
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  --base-size: 16px;
+
+  --focus: rgba(29,78,216,.55);
+}
+
+*{ box-sizing: border-box; }
+html{ font-size: var(--base-size); }
+body{
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+
+  /* Fundo mais “site real”, com gradientes suaves */
+  background:
+    radial-gradient(900px 520px at 10% 0%, rgba(29,78,216,.16), transparent 55%),
+    radial-gradient(800px 460px at 90% 10%, rgba(124,58,237,.14), transparent 60%),
+    radial-gradient(760px 420px at 50% 100%, rgba(56,189,248,.10), transparent 60%),
+    var(--bg);
+}
+
+a{ color: inherit; text-decoration: none; }
+p{ line-height: 1.6; }
+code{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: .95em;
+}
+
+.container{
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.muted{ color: var(--muted); }
+.lead{ font-size: 1.07rem; color: var(--muted); }
+small{ font-size: .92rem; }
+
+hr.sep{
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+/* Acessibilidade: foco bem visível */
+:focus-visible{
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Skip link */
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top: 12px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  z-index: 9999;
+}
+.skip-link:focus{ left: 12px; }
+
+/* ====== Acessibilidade aplicada via dataset no <html> ====== */
+html[data-contrast="high"]{
+  --bg: #070d18;
+  --surface: rgba(15,23,42,.92);
+  --surface-solid: #0f172a;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: rgba(148, 163, 184, .25);
+  --focus: rgba(56,189,248,.75);
+  background: #070d18;
+}
+
+html[data-font="lg"]{ --base-size: 18px; }
+html[data-font="xl"]{ --base-size: 20px; }
+
+html[data-reduce-motion="true"] *{
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ===== Modo Leitura (apoio para baixa visão / navegação mais clara) ===== */
+html[data-reading="true"]{
+  --bg: #f7fafc;
+}
+
+/* aumenta legibilidade e reduz distrações */
+html[data-reading="true"] body{
+  background: #f7fafc;
+}
+
+html[data-reading="true"] .container{
+  width: min(980px, calc(100% - 32px));
+}
+
+html[data-reading="true"] .card{
+  box-shadow: none;
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, .14);
+}
+
+html[data-reading="true"] p,
+html[data-reading="true"] li{
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+html[data-reading="true"] .nav a{
+  font-size: 1rem;
+}
+
+/* foco ainda mais evidente */
+html[data-reading="true"] :focus-visible{
+  outline-width: 4px;
+  outline-offset: 4px;
+}
+

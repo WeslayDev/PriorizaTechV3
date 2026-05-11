@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Criar conta — Segurança</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/auth.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/auth-ui.js"></script>
+  <script defer src="../assets/js/pages/auth-register-step5.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <h1>Segurança</h1>
+      <p class="lead">Crie uma senha e, se quiser, habilite métodos de acesso simplificado.</p>
+
+      <div class="stepbar">
+        <div class="step-pill"><span class="dot">1</span> Dados</div>
+        <div class="step-pill"><span class="dot">2</span> Perfil</div>
+        <div class="step-pill"><span class="dot">3</span> Preferências</div>
+        <div class="step-pill"><span class="dot">4</span> Endereço</div>
+        <div class="step-pill" data-active="true"><span class="dot">5</span> Segurança</div>
+        <div class="step-pill"><span class="dot">6</span> Verificação</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <form class="form" id="step5Form">
+        <div class="two-col">
+          <div class="field">
+            <label for="pass">Senha</label>
+            <input class="input" id="pass" name="pass" type="password" minlength="6" autocomplete="new-password" required />
+            <div class="hint">Mínimo 6 caracteres.</div>
+          </div>
+          <div class="field">
+            <label for="pass2">Confirmar senha</label>
+            <input class="input" id="pass2" name="pass2" type="password" minlength="6" autocomplete="new-password" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Acesso simplificado (opcional)</label>
+          <div class="chips" id="altChips" aria-label="Métodos alternativos">
+            <label class="chip"><input type="checkbox" value="biometria" /> Biometria</label>
+            <label class="chip"><input type="checkbox" value="faceid" /> Reconhecimento facial</label>
+            <label class="chip"><input type="checkbox" value="voz" /> Comando de voz</label>
+            <label class="chip"><input type="checkbox" value="qrcode" /> QR Code</label>
+          </div>
+        </div>
+
+        <div class="notice notice-warn" id="warnBox" hidden>
+          <strong>Atenção:</strong> <span class="muted" id="warnText"></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Continuar</button>
+          <a class="btn btn-light" href="register-step4.html">Voltar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>

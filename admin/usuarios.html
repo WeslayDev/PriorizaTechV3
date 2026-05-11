@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Usuários</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/admin.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
+
+  <script defer src="../assets/js/pages/admin-guard.js"></script>
+  <script defer src="../assets/js/pages/admin-data.js"></script>
+  <script defer src="../assets/js/pages/admin-users.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Administração</span>
+      <h1>Usuários</h1>
+      <p class="lead">Gerencie usuários do sistema e controle o acesso.</p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="actions" style="margin:0">
+          <button class="btn btn-primary" id="newBtn" type="button">Novo usuário</button>
+          <a class="btn btn-light" href="/admin/index.html">Voltar</a>
+        </div>
+        <div style="min-width:240px">
+          <input class="input" id="q" placeholder="Buscar por nome/email..." aria-label="Buscar usuário" />
+        </div>
+      </div>
+
+      <hr class="sep" />
+
+      <div style="overflow:auto">
+        <table class="table" aria-label="Tabela de usuários">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Permissão</th>
+              <th>Status</th>
+              <th style="width: 280px;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Cadastrar usuário">
+        <div class="modal-head">
+          <h2 style="margin:0">Novo usuário</h2>
+          <button class="btn btn-light" type="button" id="closeBtn">Fechar</button>
+        </div>
+        <hr class="sep" />
+        <form class="form" id="form">
+          <div class="field">
+            <label>Nome</label>
+            <input class="input" name="name" required />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input class="input" name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label>Permissão</label>
+            <select class="select" name="role">
+              <option value="user">Paciente</option>
+              <option value="clinic">Clínica</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
+</body>
+</html>
